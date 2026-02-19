@@ -102,8 +102,10 @@ export default function SygainApp() {
     },
     {
       id: 'primaryChallenge',
-      type: 'single',
-      title: 'Vilken av dessa utmaningar känner ni igen mest?',
+      type: 'multi',
+      title: 'Vilka av dessa utmaningar känner ni igen?',
+      subtitle: '(Välj upp till 3)',
+      maxSelections: 3,
       options: [
         { value: 'high-costs', label: 'För höga molnkostnader' },
         { value: 'unused-licenses', label: 'Oanvända licenser' },
@@ -111,6 +113,17 @@ export default function SygainApp() {
         { value: 'inefficient', label: 'Ineffektiv arkitektur' },
         { value: 'compliance', label: 'Säkerhet och compliance' },
         { value: 'dont-know', label: 'Vet ej var vi ska börja' }
+      ]
+    },
+    {
+      id: 'purchaseMethod',
+      type: 'single',
+      title: 'Hur köper ni era moln- och licenstjänster idag?',
+      options: [
+        { value: 'direct', label: 'Direkt från leverantör (Microsoft, AWS, Google)' },
+        { value: 'partner', label: 'Via partner/återförsäljare' },
+        { value: 'mixed', label: 'Blandat' },
+        { value: 'unknown', label: 'Vet ej' }
       ]
     }
   ];
@@ -142,6 +155,19 @@ export default function SygainApp() {
         { value: 'network', label: 'Nätverk och CDN' },
         { value: 'serverless', label: 'Serverless (Functions, Lambda)' },
         { value: 'kubernetes', label: 'Kubernetes/Container orchestration' }
+      ]
+    },
+    {
+      section: 'cloud',
+      id: 'payment_plan',
+      type: 'single',
+      title: 'Vilken betalningsplan använder ni för era molntjänster?',
+      options: [
+        { value: 'payg', label: 'Pay-as-you-go (on-demand)' },
+        { value: 'reserved', label: 'Reserved Instances / Savings Plans' },
+        { value: 'ea', label: 'Enterprise Agreement (EA)' },
+        { value: 'csp', label: 'CSP (Cloud Solution Provider)' },
+        { value: 'unknown', label: 'Vet ej' }
       ]
     },
     {
@@ -327,8 +353,8 @@ export default function SygainApp() {
       id: 'primary_concerns',
       type: 'multi',
       title: 'Vad är er största oro när det gäller moln och IT?',
-      subtitle: '(Välj upp till 2)',
-      maxSelections: 2,
+      subtitle: '(Välj upp till 3)',
+      maxSelections: 3,
       options: [
         { value: 'costs', label: 'Kostnader som skenar' },
         { value: 'security-incidents', label: 'Säkerhetsincidenter' },
@@ -396,8 +422,11 @@ function LandingPage({ onStart }: { onStart: () => void }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
             <div className="flex items-center space-x-2">
-              <Cloud className="h-8 w-8 text-blue-600" />
-              <span className="text-2xl font-bold text-slate-900">Sygain</span>
+              <img 
+                src="https://sygain.se/wp-content/uploads/2025/03/logo-20-mars-v2.png" 
+                alt="Sygain" 
+                className="h-8"
+              />
             </div>
           </div>
         </div>
@@ -446,180 +475,189 @@ function LandingPage({ onStart }: { onStart: () => void }) {
       </section>
 
       <section className="bg-white border-y border-slate-200 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-slate-600 text-lg">
-            <strong className="text-slate-900">500+ nöjda kunder</strong> i Norden har redan optimerat sin IT-miljö
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-center text-slate-600 text-sm font-medium uppercase tracking-wide mb-8">
+            Pålitlig partner inom innovation
           </p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center mb-12">
+            <div className="text-center">
+              <div className="flex justify-center mb-2">
+                <Cloud className="h-12 w-12 text-slate-400" />
+              </div>
+              <p className="text-sm font-medium text-slate-600">AWS Partner</p>
+            </div>
+            <div className="text-center">
+              <div className="flex justify-center mb-2">
+                <Building2 className="h-12 w-12 text-slate-400" />
+              </div>
+              <p className="text-sm font-medium text-slate-600">Microsoft Partner</p>
+            </div>
+            <div className="text-center">
+              <div className="flex justify-center mb-2">
+                <Cloud className="h-12 w-12 text-slate-400" />
+              </div>
+              <p className="text-sm font-medium text-slate-600">Google Cloud Partner</p>
+            </div>
+            <div className="text-center">
+              <div className="flex justify-center mb-2">
+                <Shield className="h-12 w-12 text-slate-400" />
+              </div>
+              <p className="text-sm font-medium text-slate-600">Adobe Partner</p>
+            </div>
+          </div>
+
+          <div className="text-center">
+            <p className="text-slate-600 text-lg">
+              <strong className="text-slate-900">100+ nöjda kunder</strong> i Norden har redan optimerat sin IT-miljö
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-6 text-slate-500 text-sm">
+              <span>Volvokoncernen</span>
+              <span>•</span>
+              <span>SKF</span>
+              <span>•</span>
+              <span>Electrolux</span>
+              <span>•</span>
+              <span>Scania</span>
+              <span>•</span>
+              <span>Ericsson</span>
+              <span>•</span>
+              <span>Sandvik</span>
+            </div>
+          </div>
         </div>
       </section>
     </div>
   );
-}
+}function TeaserQuestionsPage({ questions, currentQ, setCurrentQ, answers, setAnswers, onComplete }: any) {
+  const question = questions[currentQ];
+  const totalQuestions = questions.length;
+  const progress = ((currentQ + 1) / totalQuestions) * 100;
 
-function TeaserQuestionsPage({ questions, currentQ, setCurrentQ, answers, setAnswers, onComplete }: any) {
-  const currentQuestion = questions[currentQ];
-  const progress = ((currentQ + 1) / questions.length) * 100;
-  const isLastQuestion = currentQ === questions.length - 1;
+  const handleSingle = (value: string) => {
+    setAnswers({ ...answers, [question.id]: value });
+  };
 
-  const handleAnswer = (questionId: string, value: string, isMulti: boolean) => {
-    if (isMulti) {
-      const current = answers[questionId] || [];
-      const newValue = current.includes(value)
-        ? current.filter((v: string) => v !== value)
-        : [...current, value];
-      setAnswers({ ...answers, [questionId]: newValue });
-    } else {
-      setAnswers({ ...answers, [questionId]: value });
+  const handleMulti = (value: string) => {
+    const current = answers[question.id] || [];
+    const max = question.maxSelections || 999;
+    if (current.includes(value)) {
+      setAnswers({ ...answers, [question.id]: current.filter((v: string) => v !== value) });
+    } else if (current.length < max) {
+      setAnswers({ ...answers, [question.id]: [...current, value] });
     }
   };
 
-  const canGoNext = () => {
-    const answer = answers[currentQuestion.id];
-    if (currentQuestion.type === 'single') {
-      return answer !== undefined && answer !== '';
-    } else {
-      return (answer || []).length > 0;
-    }
+  const canProceed = () => {
+    const ans = answers[question.id];
+    if (!ans) return false;
+    if (question.type === 'multi') return ans.length > 0;
+    return true;
   };
 
   const handleNext = () => {
-    if (isLastQuestion) {
-      onComplete();
-    } else {
+    if (currentQ < totalQuestions - 1) {
       setCurrentQ(currentQ + 1);
+      window.scrollTo(0, 0);
+    } else {
+      onComplete();
     }
   };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
       <header className="border-b border-slate-200 bg-white/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <Cloud className="h-6 w-6 text-blue-600" />
-              <span className="text-xl font-bold text-slate-900">Sygain</span>
-            </div>
-            <div className="text-sm text-slate-600">
-              Fråga {currentQ + 1} av {questions.length}
-            </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="flex justify-between items-center">
+            <img src="https://sygain.se/wp-content/uploads/2025/03/logo-20-mars-v2.png" alt="Sygain" className="h-8" />
+            <span className="text-sm text-slate-500">Fråga {currentQ + 1} av {totalQuestions}</span>
           </div>
         </div>
       </header>
 
-      <div className="bg-white border-b border-slate-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div className="h-full bg-blue-600 transition-all duration-500" style={{ width: `${progress}%` }} />
-          </div>
-        </div>
+      <div className="w-full bg-slate-200 h-1">
+        <div className="bg-blue-600 h-1 transition-all duration-500" style={{ width: `${progress}%` }} />
       </div>
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="bg-white rounded-2xl shadow-xl border border-slate-200 p-8 md:p-12">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-blue-100 text-blue-600 font-bold text-lg mb-6">
-            {currentQ + 1}
-          </div>
-
-          <h2 className="text-3xl font-bold text-slate-900 mb-2">{currentQuestion.title}</h2>
-          {currentQuestion.subtitle && <p className="text-slate-600 mb-8">{currentQuestion.subtitle}</p>}
+      <div className="max-w-2xl mx-auto px-4 py-16">
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+          <h2 className="text-2xl font-bold text-slate-900 mb-2">{question.title}</h2>
+          {question.subtitle && <p className="text-slate-500 mb-6">{question.subtitle}</p>}
 
           <div className="space-y-3 mb-8">
-            {currentQuestion.options.map((option: any) => {
-              const isSelected = currentQuestion.type === 'single'
-                ? answers[currentQuestion.id] === option.value
-                : (answers[currentQuestion.id] || []).includes(option.value);
-
+            {question.options.map((opt: any) => {
+              const isSelected = question.type === 'single'
+                ? answers[question.id] === opt.value
+                : (answers[question.id] || []).includes(opt.value);
               return (
                 <button
-                  key={option.value}
-                  onClick={() => handleAnswer(currentQuestion.id, option.value, currentQuestion.type === 'multi')}
-                  className={`w-full text-left p-5 rounded-xl border-2 transition-all ${
+                  key={opt.value}
+                  onClick={() => question.type === 'single' ? handleSingle(opt.value) : handleMulti(opt.value)}
+                  className={`w-full text-left px-5 py-4 rounded-xl border-2 transition font-medium ${
                     isSelected
-                      ? 'border-blue-600 bg-blue-50 shadow-md'
-                      : 'border-slate-200 hover:border-blue-300 hover:bg-slate-50'
+                      ? 'border-blue-600 bg-blue-50 text-blue-700'
+                      : 'border-slate-200 hover:border-blue-300 text-slate-700'
                   }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className={`text-lg ${isSelected ? 'font-semibold text-blue-900' : 'text-slate-700'}`}>
-                      {option.label}
-                    </span>
-                    {currentQuestion.type === 'single' ? (
-                      <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
-                        isSelected ? 'border-blue-600 bg-blue-600' : 'border-slate-300'
-                      }`}>
-                        {isSelected && <div className="w-2 h-2 bg-white rounded-full" />}
-                      </div>
-                    ) : (
-                      <div className={`w-6 h-6 rounded border-2 flex items-center justify-center ${
-                        isSelected ? 'border-blue-600 bg-blue-600' : 'border-slate-300'
-                      }`}>
-                        {isSelected && <CheckCircle className="w-5 h-5 text-white" />}
-                      </div>
-                    )}
-                  </div>
+                  {opt.label}
                 </button>
               );
             })}
           </div>
 
-          <div className="flex items-center justify-between pt-6 border-t border-slate-200">
-            <button
-              onClick={() => currentQ > 0 && setCurrentQ(currentQ - 1)}
-              disabled={currentQ === 0}
-              className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-semibold transition ${
-                currentQ === 0 ? 'text-slate-400 cursor-not-allowed' : 'text-slate-700 hover:bg-slate-100'
-              }`}
-            >
-              <ArrowLeft className="h-5 w-5" />
-              <span>Tillbaka</span>
-            </button>
-
+          <div className="flex justify-between">
+            {currentQ > 0 ? (
+              <button onClick={() => setCurrentQ(currentQ - 1)} className="flex items-center space-x-2 text-slate-500 hover:text-slate-700">
+                <ArrowLeft className="h-4 w-4" />
+                <span>Tillbaka</span>
+              </button>
+            ) : <div />}
             <button
               onClick={handleNext}
-              disabled={!canGoNext()}
-              className={`flex items-center space-x-2 px-8 py-3 rounded-lg font-semibold transition ${
-                canGoNext()
-                  ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-lg'
+              disabled={!canProceed()}
+              className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-semibold transition ${
+                canProceed()
+                  ? 'bg-blue-600 hover:bg-blue-700 text-white'
                   : 'bg-slate-200 text-slate-400 cursor-not-allowed'
               }`}
             >
-              <span>{isLastQuestion ? 'Se min analys' : 'Nästa'}</span>
-              <ArrowRight className="h-5 w-5" />
+              <span>{currentQ < totalQuestions - 1 ? 'Nästa' : 'Se resultat'}</span>
+              <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
 
 function LoadingScreen() {
+  const [step, setStep] = React.useState(0);
+  const steps = [
+    'Analyserar er molnmiljö...',
+    'Beräknar optimeringsmöjligheter...',
+    'Jämför med nordiska benchmark...',
+    'Sammanställer rekommendationer...'
+  ];
+
+  React.useEffect(() => {
+    const interval = setInterval(() => {
+      setStep(prev => (prev < steps.length - 1 ? prev + 1 : prev));
+    }, 900);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white flex items-center justify-center">
       <div className="text-center max-w-md mx-auto px-4">
-        <div className="relative mb-8">
-          <div className="w-24 h-24 mx-auto">
-            <div className="absolute inset-0 border-4 border-blue-100 rounded-full"></div>
-            <div className="absolute inset-0 border-4 border-blue-600 rounded-full border-t-transparent animate-spin"></div>
-            <div className="absolute inset-0 flex items-center justify-center">
-              <BarChart3 className="h-10 w-10 text-blue-600" />
+        <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-8" />
+        <h2 className="text-2xl font-bold text-slate-900 mb-6">Analyserar era svar...</h2>
+        <div className="space-y-3">
+          {steps.map((s, i) => (
+            <div key={i} className={`flex items-center space-x-3 transition-all duration-500 ${i <= step ? 'opacity-100' : 'opacity-20'}`}>
+              <CheckCircle className={`h-5 w-5 flex-shrink-0 ${i <= step ? 'text-green-500' : 'text-slate-300'}`} />
+              <span className={`text-sm ${i <= step ? 'text-slate-700' : 'text-slate-400'}`}>{s}</span>
             </div>
-          </div>
-        </div>
-        <h2 className="text-2xl font-bold text-slate-900 mb-4">Analyserar er IT-miljö...</h2>
-        <div className="space-y-3 text-left">
-          <div className="flex items-center space-x-3 text-slate-700">
-            <CheckCircle className="h-5 w-5 text-green-500" />
-            <span>Jämför med 500+ nordiska företag</span>
-          </div>
-          <div className="flex items-center space-x-3 text-slate-700">
-            <CheckCircle className="h-5 w-5 text-green-500" />
-            <span>Identifierar optimeringsmöjligheter</span>
-          </div>
-          <div className="flex items-center space-x-3 text-slate-700 animate-pulse">
-            <div className="h-5 w-5 rounded-full border-2 border-blue-600 border-t-transparent animate-spin"></div>
-            <span>Beräknar potentiella besparingar</span>
-          </div>
+          ))}
         </div>
       </div>
     </div>
@@ -627,936 +665,356 @@ function LoadingScreen() {
 }
 
 function TeaserResultsPage({ onUnlock }: { onUnlock: () => void }) {
-  const insights = [
-    {
-      priority: 'high',
-      icon: AlertCircle,
-      title: 'Molnkostnadsoptimering',
-      description: 'Er molninfrastruktur visar tecken på över-dimensionering. Företag i er storlek sparar typiskt 35-45% genom arkitektur-optimering.',
-      savings: { min: 180000, max: 250000 }
-    },
-    {
-      priority: 'medium',
-      icon: Zap,
-      title: 'Licensoptimering',
-      description: 'Med er storlek har ni troligen oanvända M365-licenser. En licensaudit brukar identifiera 20-30% i besparingar.',
-      savings: { min: 90000, max: 140000 }
-    },
-    {
-      priority: 'low',
-      icon: BarChart3,
-      title: 'Multi-Cloud Strategi',
-      description: 'Ni använder flera molnplattformar. Det finns möjlighet att optimera workload-placering.',
-      savings: { min: 50000, max: 90000 }
-    }
-  ];
-
-  const priorityColors: any = {
-    high: { bg: 'bg-red-50', border: 'border-red-200', badge: 'bg-red-100', text: 'text-red-700' },
-    medium: { bg: 'bg-yellow-50', border: 'border-yellow-200', badge: 'bg-yellow-100', text: 'text-yellow-700' },
-    low: { bg: 'bg-green-50', border: 'border-green-200', badge: 'bg-green-100', text: 'text-green-700' }
-  };
-
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
       <header className="border-b border-slate-200 bg-white/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center space-x-2">
-            <Cloud className="h-6 w-6 text-blue-600" />
-            <span className="text-xl font-bold text-slate-900">Sygain</span>
-          </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <img src="https://sygain.se/wp-content/uploads/2025/03/logo-20-mars-v2.png" alt="Sygain" className="h-8" />
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 mb-4">
-            <CheckCircle className="h-8 w-8 text-green-600" />
+      <div className="max-w-3xl mx-auto px-4 py-16">
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center space-x-2 bg-green-50 text-green-700 px-4 py-2 rounded-full text-sm font-medium mb-4">
+            <CheckCircle className="h-4 w-4" />
+            <span>Preliminär analys klar</span>
           </div>
-          <h1 className="text-3xl font-bold text-slate-900 mb-2">Analys klar!</h1>
-          <p className="text-lg text-slate-600">Baserat på era svar upptäckte vi:</p>
+          <h2 className="text-3xl font-bold text-slate-900 mb-3">Vi har hittat optimeringsmöjligheter</h2>
+          <p className="text-slate-600">Baserat på era svar ser vi tydliga besparingsmöjligheter i er IT-miljö.</p>
         </div>
 
-        <div className="space-y-4 mb-8">
-          {insights.map((insight, idx) => {
-            const colors = priorityColors[insight.priority];
-            const Icon = insight.icon;
-            return (
-              <div key={idx} className={`${colors.bg} border-2 ${colors.border} rounded-xl p-6`}>
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center space-x-3">
-                    <div className={`${colors.badge} p-2 rounded-lg`}>
-                      <Icon className={`h-6 w-6 ${colors.text}`} />
-                    </div>
-                    <h3 className="text-xl font-bold text-slate-900">{insight.title}</h3>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-lg font-bold text-slate-900">
-                      {insight.savings.min.toLocaleString('sv-SE')} - {insight.savings.max.toLocaleString('sv-SE')} kr/år
-                    </p>
-                  </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 text-center shadow-sm">
+            <TrendingUp className="h-8 w-8 text-blue-600 mx-auto mb-3" />
+            <div className="text-3xl font-bold text-slate-900 mb-1">15-40%</div>
+            <div className="text-sm text-slate-500">Potentiell kostnadsbesparing</div>
+          </div>
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 text-center shadow-sm">
+            <Zap className="h-8 w-8 text-yellow-500 mx-auto mb-3" />
+            <div className="text-3xl font-bold text-slate-900 mb-1">3 områden</div>
+            <div className="text-sm text-slate-500">Identifierade förbättringsområden</div>
+          </div>
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 text-center shadow-sm">
+            <Award className="h-8 w-8 text-green-500 mx-auto mb-3" />
+            <div className="text-3xl font-bold text-slate-900 mb-1">320 000 kr</div>
+            <div className="text-sm text-slate-500">Genomsnittlig besparing/år</div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-8">
+          <div className="p-6 border-b border-slate-100">
+            <h3 className="font-semibold text-slate-900 flex items-center space-x-2">
+              <Lock className="h-5 w-5 text-slate-400" />
+              <span>Din fullständiga rapport innehåller:</span>
+            </h3>
+          </div>
+          <div className="p-6 space-y-4">
+            {[
+              'Detaljerad kostnadsanalys per tjänst och plattform',
+              'Konkreta sparrekommendationer med ROI-beräkning',
+              'Benchmarking mot liknande nordiska företag',
+              'Prioriterad åtgärdsplan för de närmaste 90 dagarna',
+              'Reserved Instances-kalkyl för omedelbar besparing'
+            ].map((item, i) => (
+              <div key={i} className="flex items-start space-x-3">
+                <div className="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div className="w-2 h-2 rounded-full bg-blue-600" />
                 </div>
-                <p className="text-slate-700">{insight.description}</p>
+                <span className="text-slate-700">{item}</span>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
 
-        <div className="relative mb-8">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/80 to-white z-10 backdrop-blur-sm flex items-center justify-center">
-            <div className="text-center px-4">
-              <Lock className="h-12 w-12 text-slate-400 mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-slate-900 mb-2">Vill du se detaljerad analys?</h3>
-              <p className="text-slate-600 mb-6">Få konkreta besparingsberäkningar och rekommendationer</p>
-              <button
-                onClick={onUnlock}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-bold text-lg inline-flex items-center space-x-2 shadow-lg transition"
-              >
-                <span>Få fullständig analys</span>
-                <ArrowRight className="h-5 w-5" />
-              </button>
-              <p className="text-sm text-slate-500 mt-4">Kräver e-post • 100% kostnadsfritt</p>
-            </div>
-          </div>
-          <div className="opacity-40 blur-sm pointer-events-none">
-            <div className="bg-white rounded-xl border-2 border-slate-200 p-8">
-              <div className="space-y-4">
-                <div className="h-4 bg-slate-200 rounded w-3/4"></div>
-                <div className="h-4 bg-slate-200 rounded w-full"></div>
-                <div className="h-32 bg-slate-100 rounded-lg mt-6"></div>
-              </div>
-            </div>
-          </div>
+        <div className="text-center">
+          <button
+            onClick={onUnlock}
+            className="group bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg flex items-center justify-center space-x-2 transition shadow-lg hover:shadow-xl mx-auto"
+          >
+            <span>Lås upp fullständig analys</span>
+            <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition" />
+          </button>
+          <p className="text-sm text-slate-500 mt-3">Gratis — tar bara 5 minuter till</p>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
 
 function EmailGatePage({ email, setEmail, company, setCompany, onSubmit }: any) {
-  const [role, setRole] = useState('');
-  const [gdpr, setGdpr] = useState(false);
-  const canSubmit = email && company && gdpr;
-
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-      <header className="border-b border-slate-200 bg-white/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center space-x-2">
-            <Cloud className="h-6 w-6 text-blue-600" />
-            <span className="text-xl font-bold text-slate-900">Sygain</span>
-          </div>
-        </div>
-      </header>
-
-      <main className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="bg-white rounded-2xl shadow-xl border border-slate-200 p-8 md:p-12">
-          <div className="flex justify-center mb-6">
-            <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center">
-              <Lock className="h-8 w-8 text-blue-600" />
-            </div>
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white flex items-center justify-center">
+      <div className="max-w-md w-full mx-auto px-4">
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+          <div className="text-center mb-8">
+            <img src="https://sygain.se/wp-content/uploads/2025/03/logo-20-mars-v2.png" alt="Sygain" className="h-8 mx-auto mb-6" />
+            <h2 className="text-2xl font-bold text-slate-900 mb-2">Nästan klart!</h2>
+            <p className="text-slate-600">Fyll i dina uppgifter för att få din fullständiga IT-analys.</p>
           </div>
 
-          <h2 className="text-3xl font-bold text-slate-900 text-center mb-4">
-            Lås upp din fullständiga analys
-          </h2>
-
-          <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 mb-8 border border-blue-200">
-            <div className="text-center">
-              <p className="text-sm font-medium text-slate-600 mb-2">Estimerad årlig besparing</p>
-              <p className="text-4xl font-bold text-blue-600 mb-4">320 000 - 480 000 kr</p>
-              <div className="space-y-2 text-sm text-slate-700">
-                <div className="flex items-center justify-center space-x-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span>3 konkreta optimeringsområden</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-4">
+          <div className="space-y-4 mb-6">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">E-postadress *</label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="din.epost@foretag.se"
-                className="w-full px-4 py-3 border-2 border-slate-300 rounded-lg focus:border-blue-600 focus:outline-none text-slate-900 bg-white"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Företag *</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Företag</label>
               <input
                 type="text"
                 value={company}
-                onChange={(e) => setCompany(e.target.value)}
-                placeholder="Företagsnamn AB"
-                className="w-full px-4 py-3 border-2 border-slate-300 rounded-lg focus:border-blue-600 focus:outline-none text-slate-900 bg-white"
+                onChange={e => setCompany(e.target.value)}
+                placeholder="Ditt företagsnamn"
+                className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition text-slate-900"
               />
             </div>
-
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Roll</label>
-              <select
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-                className="w-full px-4 py-3 border-2 border-slate-300 rounded-lg focus:border-blue-600 focus:outline-none text-slate-900 bg-white"
-              >
-                <option value="">Välj din roll...</option>
-                <option value="it-chef">IT-chef</option>
-                <option value="cto">CTO</option>
-                <option value="cfo">CFO</option>
-                <option value="inkop">Inköp</option>
-                <option value="vd">VD</option>
-                <option value="annat">Annat</option>
-              </select>
+              <label className="block text-sm font-medium text-slate-700 mb-1">E-postadress</label>
+              <input
+                type="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                placeholder="din@email.se"
+                className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition text-slate-900"
+              />
             </div>
-
-            <div className="pt-4">
-              <label className="flex items-start space-x-3 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={gdpr}
-                  onChange={(e) => setGdpr(e.target.checked)}
-                  className="mt-1 h-5 w-5 text-blue-600 border-slate-300 rounded"
-                />
-                <span className="text-sm text-slate-600">
-                  Jag godkänner att Sygain kontaktar mig med information relaterad till min analys.
-                </span>
-              </label>
-            </div>
-
-            <button
-              onClick={onSubmit}
-              disabled={!canSubmit}
-              className={`w-full flex items-center justify-center space-x-2 py-4 rounded-lg font-bold text-lg transition ${
-                canSubmit
-                  ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-lg'
-                  : 'bg-slate-200 text-slate-400 cursor-not-allowed'
-              }`}
-            >
-              <span>Fortsätt till fullständig analys</span>
-              <ArrowRight className="h-5 w-5" />
-            </button>
           </div>
 
-          <div className="mt-6 pt-6 border-t border-slate-200 text-center">
-            <p className="text-xs text-slate-500">100% kostnadsfritt • Inga kreditkort krävs</p>
-          </div>
+          <button
+            onClick={onSubmit}
+            disabled={!email || !company}
+            className={`w-full py-4 rounded-lg font-semibold text-lg transition ${
+              email && company
+                ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-lg'
+                : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+            }`}
+          >
+            Visa min fullständiga analys
+          </button>
+
+          <p className="text-xs text-slate-400 text-center mt-4">
+            Vi delar aldrig din information med tredje part. Läs vår integritetspolicy.
+          </p>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
 
 function DeepDiveQuestionsPage({ questions, currentQ, setCurrentQ, answers, setAnswers, onComplete }: any) {
-  const currentQuestion = questions[currentQ];
-  const progress = ((currentQ + 1) / questions.length) * 100;
-  const isLastQuestion = currentQ === questions.length - 1;
+  const question = questions[currentQ];
+  const totalQuestions = questions.length;
+  const progress = ((currentQ + 1) / totalQuestions) * 100;
+  const [showTooltip, setShowTooltip] = React.useState(false);
 
-  const sections = [
-    { id: 'cloud', name: 'Molninfrastruktur' },
-    { id: 'licenses', name: 'Licenser' },
-    { id: 'ai', name: 'AI & Analytics' },
-    { id: 'governance', name: 'Governance' }
-  ];
+  const handleSingle = (value: string) => {
+    setAnswers({ ...answers, [question.id]: value });
+  };
 
-  const currentSection = sections.find(s => 
-    questions.filter((q: any) => q.section === s.id).includes(currentQuestion)
-  );
-
-  const handleAnswer = (questionId: string, value: string, isMulti: boolean, maxSelections?: number) => {
-    if (isMulti) {
-      const current = answers[questionId] || [];
-      let newValue;
-      
-      if (current.includes(value)) {
-        newValue = current.filter((v: string) => v !== value);
-      } else {
-        if (maxSelections && current.length >= maxSelections) {
-          return;
-        }
-        newValue = [...current, value];
-      }
-      setAnswers({ ...answers, [questionId]: newValue });
-    } else {
-      setAnswers({ ...answers, [questionId]: value });
+  const handleMulti = (value: string) => {
+    const current = answers[question.id] || [];
+    const max = question.maxSelections || 999;
+    if (current.includes(value)) {
+      setAnswers({ ...answers, [question.id]: current.filter((v: string) => v !== value) });
+    } else if (current.length < max) {
+      setAnswers({ ...answers, [question.id]: [...current, value] });
     }
   };
 
-  const canGoNext = () => {
-    const answer = answers[currentQuestion.id];
-    if (currentQuestion.type === 'single') {
-      return answer !== undefined && answer !== '';
-    } else {
-      return (answer || []).length > 0;
-    }
+  const canProceed = () => {
+    const ans = answers[question.id];
+    if (!ans) return false;
+    if (question.type === 'multi') return ans.length > 0;
+    return true;
   };
 
-  const handleNext = () => {
-    if (isLastQuestion) {
-      onComplete();
-    } else {
-      setCurrentQ(currentQ + 1);
-    }
+  const sectionLabels: Record<string, string> = {
+    cloud: 'Molntjänster',
+    licenses: 'Licenser',
+    ai: 'AI & Data',
+    governance: 'Styrning & Kostnader'
   };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
       <header className="border-b border-slate-200 bg-white/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <Cloud className="h-6 w-6 text-blue-600" />
-              <span className="text-xl font-bold text-slate-900">Sygain</span>
-            </div>
-            <div className="text-sm text-slate-600">
-              Fråga {currentQ + 1} av {questions.length}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="flex justify-between items-center">
+            <img src="https://sygain.se/wp-content/uploads/2025/03/logo-20-mars-v2.png" alt="Sygain" className="h-8" />
+            <div className="flex items-center space-x-4">
+              <span className="text-xs font-medium text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
+                {sectionLabels[question.section]}
+              </span>
+              <span className="text-sm text-slate-500">Fråga {currentQ + 1} av {totalQuestions}</span>
             </div>
           </div>
         </div>
       </header>
 
-      <div className="bg-white border-b border-slate-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div className="h-full bg-blue-600 transition-all duration-500" style={{ width: `${progress}%` }} />
-          </div>
-        </div>
+      <div className="w-full bg-slate-200 h-1">
+        <div className="bg-blue-600 h-1 transition-all duration-500" style={{ width: `${progress}%` }} />
       </div>
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="bg-white rounded-2xl shadow-xl border border-slate-200 p-8 md:p-12">
-          {currentSection && (
-            <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-blue-100 text-blue-700 font-medium text-sm mb-6">
-              <span>{currentSection.name}</span>
-            </div>
-          )}
-
+      <div className="max-w-2xl mx-auto px-4 py-16">
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
           <div className="flex items-start justify-between mb-2">
-            <h2 className="text-3xl font-bold text-slate-900">{currentQuestion.title}</h2>
-            {currentQuestion.tooltip && (
-              <div className="group relative">
-                <Info className="h-6 w-6 text-slate-400 hover:text-blue-600 cursor-help" />
-                <div className="absolute right-0 top-8 w-64 bg-slate-900 text-white text-sm p-3 rounded-lg opacity-0 group-hover:opacity-100 transition pointer-events-none z-10">
-                  {currentQuestion.tooltip}
-                </div>
+            <h2 className="text-2xl font-bold text-slate-900 flex-1">{question.title}</h2>
+            {question.tooltip && (
+              <div className="relative ml-3 flex-shrink-0">
+                <button onClick={() => setShowTooltip(!showTooltip)} className="text-slate-400 hover:text-blue-600">
+                  <Info className="h-5 w-5" />
+                </button>
+                {showTooltip && (
+                  <div className="absolute right-0 top-8 bg-slate-900 text-white text-sm rounded-lg p-3 w-64 z-10">
+                    {question.tooltip}
+                  </div>
+                )}
               </div>
             )}
           </div>
-
-          {currentQuestion.subtitle && <p className="text-slate-600 mb-8">{currentQuestion.subtitle}</p>}
+          {question.subtitle && <p className="text-slate-500 mb-6">{question.subtitle}</p>}
 
           <div className="space-y-3 mb-8">
-            {currentQuestion.options.map((option: any) => {
-              const isSelected = currentQuestion.type === 'single'
-                ? answers[currentQuestion.id] === option.value
-                : (answers[currentQuestion.id] || []).includes(option.value);
-
-              const isMaxed = currentQuestion.maxSelections && 
-                (answers[currentQuestion.id] || []).length >= currentQuestion.maxSelections &&
-                !isSelected;
-
+            {question.options.map((opt: any) => {
+              const isSelected = question.type === 'single'
+                ? answers[question.id] === opt.value
+                : (answers[question.id] || []).includes(opt.value);
               return (
                 <button
-                  key={option.value}
-                  onClick={() => !isMaxed && handleAnswer(currentQuestion.id, option.value, currentQuestion.type === 'multi', currentQuestion.maxSelections)}
-                  disabled={isMaxed}
-                  className={`w-full text-left p-5 rounded-xl border-2 transition-all ${
+                  key={opt.value}
+                  onClick={() => question.type === 'single' ? handleSingle(opt.value) : handleMulti(opt.value)}
+                  className={`w-full text-left px-5 py-4 rounded-xl border-2 transition font-medium ${
                     isSelected
-                      ? 'border-blue-600 bg-blue-50 shadow-md'
-                      : isMaxed
-                      ? 'border-slate-200 bg-slate-50 opacity-50 cursor-not-allowed'
-                      : 'border-slate-200 hover:border-blue-300 hover:bg-slate-50'
+                      ? 'border-blue-600 bg-blue-50 text-blue-700'
+                      : 'border-slate-200 hover:border-blue-300 text-slate-700'
                   }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className={`text-lg ${isSelected ? 'font-semibold text-blue-900' : 'text-slate-700'}`}>
-                      {option.label}
-                    </span>
-                    {currentQuestion.type === 'single' ? (
-                      <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
-                        isSelected ? 'border-blue-600 bg-blue-600' : 'border-slate-300'
-                      }`}>
-                        {isSelected && <div className="w-2 h-2 bg-white rounded-full" />}
-                      </div>
-                    ) : (
-                      <div className={`w-6 h-6 rounded border-2 flex items-center justify-center ${
-                        isSelected ? 'border-blue-600 bg-blue-600' : 'border-slate-300'
-                      }`}>
-                        {isSelected && <CheckCircle className="w-5 h-5 text-white" />}
-                      </div>
-                    )}
-                  </div>
+                  {opt.label}
                 </button>
               );
             })}
           </div>
 
-          <div className="flex items-center justify-between pt-6 border-t border-slate-200">
+          <div className="flex justify-between">
+            {currentQ > 0 ? (
+              <button onClick={() => { setCurrentQ(currentQ - 1); window.scrollTo(0, 0); }} className="flex items-center space-x-2 text-slate-500 hover:text-slate-700">
+                <ArrowLeft className="h-4 w-4" />
+                <span>Tillbaka</span>
+              </button>
+            ) : <div />}
             <button
-              onClick={() => currentQ > 0 && setCurrentQ(currentQ - 1)}
-              disabled={currentQ === 0}
+              onClick={() => {
+                if (currentQ < totalQuestions - 1) {
+                  setCurrentQ(currentQ + 1);
+                  window.scrollTo(0, 0);
+                } else {
+                  onComplete();
+                }
+              }}
+              disabled={!canProceed()}
               className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-semibold transition ${
-                currentQ === 0 ? 'text-slate-400 cursor-not-allowed' : 'text-slate-700 hover:bg-slate-100'
-              }`}
-            >
-              <ArrowLeft className="h-5 w-5" />
-              <span>Tillbaka</span>
-            </button>
-
-            <button
-              onClick={handleNext}
-              disabled={!canGoNext()}
-              className={`flex items-center space-x-2 px-8 py-3 rounded-lg font-semibold transition ${
-                canGoNext()
-                  ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-lg'
+                canProceed()
+                  ? 'bg-blue-600 hover:bg-blue-700 text-white'
                   : 'bg-slate-200 text-slate-400 cursor-not-allowed'
               }`}
             >
-              <span>{isLastQuestion ? 'Slutför analys' : 'Nästa'}</span>
-              <ArrowRight className="h-5 w-5" />
+              <span>{currentQ < totalQuestions - 1 ? 'Nästa' : 'Se fullständig analys'}</span>
+              <ArrowRight className="h-4 w-4" />
             </button>
           </div>
-
-          {currentQuestion.type === 'multi' && (
-            <p className="text-sm text-slate-500 text-center mt-6">
-              {currentQuestion.maxSelections 
-                ? `💡 Välj upp till ${currentQuestion.maxSelections} alternativ`
-                : '💡 Du kan välja flera alternativ'
-              }
-            </p>
-          )}
         </div>
-      </main>
+      </div>
     </div>
   );
-}function FinalResultsPage({ company }: { company: string }) {
-  const [expandedSections, setExpandedSections] = useState({
-    cloud: true,
-    licenses: false,
-    multicloud: false
-  });
+}
 
-  const insights = {
-    cloud: {
-      priority: 'high',
-      title: 'Molnkostnadsoptimering',
-      savings: { min: 180000, max: 250000 },
-      findings: [
-        {
-          title: 'SAKNADE RESERVATIONER',
-          impact: '85 000 kr/år',
-          severity: 'critical',
-          description: '78% av er compute körs on-demand. Stabila workloads bör ha Reserved Instances eller Savings Plans.',
-          details: [
-            '45 VMs som körs 24/7 sedan >6 månader',
-            'SQL Managed Instances helt on-demand (40% dyrare)',
-            'Storage på Premium SSD där Standard räcker för backup'
-          ],
-          quickWin: true,
-          action: 'Börja med era databaser - lägst risk, högst effekt'
-        },
-        {
-          title: 'ÖVER-DIMENSIONERING',
-          impact: '65 000 kr/år',
-          severity: 'high',
-          description: '23% av resurser är över-dimensionerade baserat på faktisk användning.',
-          details: [
-            '15 VMs kör på <20% CPU konstant',
-            'Databas-instanser för stora för faktisk load',
-            'Storage tiers inte optimerade'
-          ],
-          quickWin: true,
-          action: 'Rightsizing kan ge omedelbar effekt'
-        }
-      ]
-    },
-    licenses: {
-      priority: 'medium',
-      title: 'M365 Licensoptimering',
-      savings: { min: 90000, max: 140000 },
-      findings: [
-        {
-          title: 'ÖVER-LICENSIERING',
-          impact: '65 000 kr/år',
-          severity: 'high',
-          description: '42 E5-licenser används som E3, 23 F3-licenser aldrig inloggade senaste 90 dagar.',
-          details: [
-            'E5-features (Defender, Power BI) används ej',
-            'F3 frontline-licenser för kontorsanställda',
-            'Business Premium där Basic räcker'
-          ],
-          quickWin: true,
-          action: 'Rätt licens till rätt användare = stor besparing'
-        }
-      ]
-    },
-    multicloud: {
-      priority: 'low',
-      title: 'Multi-Cloud Strategi',
-      savings: { min: 50000, max: 90000 },
-      findings: [
-        {
-          title: 'WORKLOAD PLACEMENT',
-          impact: '30 000 kr/år',
-          severity: 'medium',
-          description: 'Vissa analytics-jobb billigare på GCP BigQuery än nuvarande Azure Synapse.',
-          details: [
-            'BigQuery on-demand vs Synapse DWU',
-            'Storage egress-kostnader Azure → GCP',
-            'Compute-optimering för batch-jobb'
-          ],
-          quickWin: false,
-          action: 'Arkitektur-review krävs för workload-migration'
-        }
-      ]
-    }
-  };
-
-  const totalSavings = {
-    min: Object.values(insights).reduce((sum, i) => sum + i.savings.min, 0),
-    max: Object.values(insights).reduce((sum, i) => sum + i.savings.max, 0)
-  };
-
-  const priorityColors: any = {
-    high: { bg: 'bg-red-50', border: 'border-red-200', text: 'text-red-700', badge: 'bg-red-100' },
-    medium: { bg: 'bg-yellow-50', border: 'border-yellow-200', text: 'text-yellow-700', badge: 'bg-yellow-100' },
-    low: { bg: 'bg-green-50', border: 'border-green-200', text: 'text-green-700', badge: 'bg-green-100' }
-  };
-
-  const priorityLabels = {
-    high: 'Högsta prioritet',
-    medium: 'Hög prioritet',
-    low: 'Medel prioritet'
-  };
-
-  const severityColors: any = {
-    critical: 'text-red-600 bg-red-100',
-    high: 'text-orange-600 bg-orange-100',
-    medium: 'text-yellow-600 bg-yellow-100',
-    low: 'text-green-600 bg-green-100'
-  };
-
-  const toggleSection = (section: string) => {
-    setExpandedSections({
-      ...expandedSections,
-      [section]: !expandedSections[section]
-    });
-  };
-
+function FinalResultsPage({ company }: { company: string }) {
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
       <header className="border-b border-slate-200 bg-white/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <Cloud className="h-6 w-6 text-blue-600" />
-              <span className="text-xl font-bold text-slate-900">Sygain</span>
-            </div>
-            <div className="flex items-center space-x-3">
-              <button className="flex items-center space-x-2 px-4 py-2 text-slate-700 hover:bg-slate-100 rounded-lg transition">
-                <Download className="h-4 w-4" />
-                <span className="text-sm font-medium">Ladda ner PDF</span>
-              </button>
-              <button className="flex items-center space-x-2 px-4 py-2 text-slate-700 hover:bg-slate-100 rounded-lg transition">
-                <Share2 className="h-4 w-4" />
-                <span className="text-sm font-medium">Dela</span>
-              </button>
-            </div>
-          </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <img src="https://sygain.se/wp-content/uploads/2025/03/logo-20-mars-v2.png" alt="Sygain" className="h-8" />
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-4xl mx-auto px-4 py-16">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-green-100 mb-6">
-            <CheckCircle className="h-10 w-10 text-green-600" />
+          <div className="inline-flex items-center space-x-2 bg-green-50 text-green-700 px-4 py-2 rounded-full text-sm font-medium mb-4">
+            <CheckCircle className="h-4 w-4" />
+            <span>Analys klar</span>
           </div>
-          
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">
-            Din IT-Optimeringsanalys
-          </h1>
-          <p className="text-lg text-slate-600 mb-6">
-            Genererad för <strong>{company || 'Ditt företag'}</strong> • {new Date().toLocaleDateString('sv-SE')}
-          </p>
-
-          <div className="bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-2xl p-8 max-w-3xl mx-auto shadow-2xl">
-            <p className="text-sm font-medium uppercase tracking-wide mb-2 opacity-90">
-              Estimerad Årlig Besparing
-            </p>
-            <p className="text-5xl font-bold mb-4">
-              {totalSavings.min.toLocaleString('sv-SE')} - {totalSavings.max.toLocaleString('sv-SE')} kr
-            </p>
-            <p className="text-blue-100">
-              Baserat på er profil och jämförelse med 500+ nordiska företag
-            </p>
-          </div>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
-          <div className="bg-white rounded-xl border-2 border-slate-200 p-6 text-center">
-            <div className="flex justify-center mb-3">
-              <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center">
-                <AlertCircle className="h-6 w-6 text-red-600" />
-              </div>
-            </div>
-            <p className="text-3xl font-bold text-slate-900 mb-1">3</p>
-            <p className="text-sm text-slate-600">Högprioriterade områden</p>
-          </div>
-
-          <div className="bg-white rounded-xl border-2 border-slate-200 p-6 text-center">
-            <div className="flex justify-center mb-3">
-              <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
-                <Zap className="h-6 w-6 text-green-600" />
-              </div>
-            </div>
-            <p className="text-3xl font-bold text-slate-900 mb-1">4</p>
-            <p className="text-sm text-slate-600">Quick wins identifierade</p>
-          </div>
-
-          <div className="bg-white rounded-xl border-2 border-slate-200 p-6 text-center">
-            <div className="flex justify-center mb-3">
-              <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
-                <Target className="h-6 w-6 text-blue-600" />
-              </div>
-            </div>
-            <p className="text-3xl font-bold text-slate-900 mb-1">9</p>
-            <p className="text-sm text-slate-600">Konkreta rekommendationer</p>
-          </div>
-        </div>
-
-        <div className="space-y-6 mb-12">
-          {/* Cloud Section */}
-          <div className="bg-white rounded-2xl border-2 border-slate-200 overflow-hidden">
-            <button
-              onClick={() => toggleSection('cloud')}
-              className="w-full p-6 flex items-center justify-between hover:bg-slate-50 transition"
-            >
-              <div className="flex items-center space-x-4">
-                <div className={`${priorityColors[insights.cloud.priority].badge} p-3 rounded-lg`}>
-                  <AlertCircle className={`h-6 w-6 ${priorityColors[insights.cloud.priority].text}`} />
-                </div>
-                <div className="text-left">
-                  <div className="flex items-center space-x-3 mb-1">
-                    <h3 className="text-2xl font-bold text-slate-900">{insights.cloud.title}</h3>
-                    <span className={`text-xs font-medium px-2 py-1 rounded-full ${priorityColors[insights.cloud.priority].badge} ${priorityColors[insights.cloud.priority].text}`}>
-                      {priorityLabels[insights.cloud.priority]}
-                    </span>
-                  </div>
-                  <p className="text-lg font-semibold text-blue-600">
-                    {insights.cloud.savings.min.toLocaleString('sv-SE')} - {insights.cloud.savings.max.toLocaleString('sv-SE')} kr/år
-                  </p>
-                </div>
-              </div>
-              {expandedSections.cloud ? (
-                <ChevronUp className="h-6 w-6 text-slate-400" />
-              ) : (
-                <ChevronDown className="h-6 w-6 text-slate-400" />
-              )}
-            </button>
-
-            {expandedSections.cloud && (
-              <div className="px-6 pb-6 space-y-6">
-                <div className="border-t-2 border-slate-100 pt-6">
-                  <p className="text-slate-700 leading-relaxed mb-6">
-                    Er molninfrastruktur visar flera optimeringsmöjligheter. Baserat på vår erfarenhet med 500+ nordiska företag har vi identifierat huvudområden där ni kan minska kostnaderna betydligt.
-                  </p>
-
-                  {insights.cloud.findings.map((finding, idx) => (
-                    <div key={idx} className="bg-slate-50 rounded-xl p-6 mb-4">
-                      <div className="flex items-start justify-between mb-4">
-                        <div className="flex-1">
-                          <div className="flex items-center space-x-3 mb-2">
-                            <h4 className="text-xl font-bold text-slate-900">{finding.title}</h4>
-                            {finding.quickWin && (
-                              <span className="text-xs font-medium px-2 py-1 rounded-full bg-green-100 text-green-700">
-                                ⚡ Quick Win
-                              </span>
-                            )}
-                          </div>
-                          <p className="text-slate-700 mb-3">{finding.description}</p>
-                        </div>
-                        <div className="text-right ml-4">
-                          <p className={`text-sm font-medium px-3 py-1 rounded-full ${severityColors[finding.severity]}`}>
-                            {finding.impact}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="bg-white rounded-lg p-4 mb-3">
-                        <p className="text-sm font-medium text-slate-700 mb-2">Vad vi identifierade:</p>
-                        <ul className="space-y-2">
-                          {finding.details.map((detail, i) => (
-                            <li key={i} className="flex items-start space-x-2 text-sm text-slate-600">
-                              <span className="text-blue-600 mt-0.5">•</span>
-                              <span>{detail}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="flex items-start space-x-2 text-sm">
-                        <Target className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                        <p className="text-slate-700">
-                          <strong className="text-slate-900">Action needed:</strong> {finding.action}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="relative">
-                  <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white z-10 flex items-center justify-center pt-12">
-                    <div className="bg-white rounded-xl shadow-lg border-2 border-blue-200 p-6 text-center max-w-lg">
-                      <p className="text-slate-700 mb-4">
-                        "För att se exakta resurser, arkitektur-review och implementeringsplan behöver vi göra en djupare analys..."
-                      </p>
-                      <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold inline-flex items-center space-x-2 transition">
-                        <Calendar className="h-5 w-5" />
-                        <span>Diskutera lösningar med expert</span>
-                      </button>
-                    </div>
-                  </div>
-                  
-                  <div className="opacity-20 blur-sm pointer-events-none">
-                    <div className="bg-slate-100 rounded-lg p-6">
-                      <h5 className="font-bold text-slate-900 mb-3">Implementeringsplan</h5>
-                      <div className="space-y-2">
-                        <div className="h-3 bg-slate-300 rounded w-3/4"></div>
-                        <div className="h-3 bg-slate-300 rounded w-full"></div>
-                        <div className="h-3 bg-slate-300 rounded w-5/6"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Licenses Section */}
-          <div className="bg-white rounded-2xl border-2 border-slate-200 overflow-hidden">
-            <button
-              onClick={() => toggleSection('licenses')}
-              className="w-full p-6 flex items-center justify-between hover:bg-slate-50 transition"
-            >
-              <div className="flex items-center space-x-4">
-                <div className={`${priorityColors[insights.licenses.priority].badge} p-3 rounded-lg`}>
-                  <Zap className={`h-6 w-6 ${priorityColors[insights.licenses.priority].text}`} />
-                </div>
-                <div className="text-left">
-                  <div className="flex items-center space-x-3 mb-1">
-                    <h3 className="text-2xl font-bold text-slate-900">{insights.licenses.title}</h3>
-                    <span className={`text-xs font-medium px-2 py-1 rounded-full ${priorityColors[insights.licenses.priority].badge} ${priorityColors[insights.licenses.priority].text}`}>
-                      {priorityLabels[insights.licenses.priority]}
-                    </span>
-                  </div>
-                  <p className="text-lg font-semibold text-blue-600">
-                    {insights.licenses.savings.min.toLocaleString('sv-SE')} - {insights.licenses.savings.max.toLocaleString('sv-SE')} kr/år
-                  </p>
-                </div>
-              </div>
-              {expandedSections.licenses ? (
-                <ChevronUp className="h-6 w-6 text-slate-400" />
-              ) : (
-                <ChevronDown className="h-6 w-6 text-slate-400" />
-              )}
-            </button>
-
-            {expandedSections.licenses && (
-              <div className="px-6 pb-6">
-                <div className="border-t-2 border-slate-100 pt-6">
-                  <p className="text-slate-700 mb-4">
-                    Er licensportfölj har betydande optimeringsmöjligheter. Klicka för att se detaljerad analys...
-                  </p>
-                  <button className="text-blue-600 hover:text-blue-700 font-medium text-sm">
-                    Se fullständig licensanalys →
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Multi-Cloud Section */}
-          <div className="bg-white rounded-2xl border-2 border-slate-200 overflow-hidden">
-            <button
-              onClick={() => toggleSection('multicloud')}
-              className="w-full p-6 flex items-center justify-between hover:bg-slate-50 transition"
-            >
-              <div className="flex items-center space-x-4">
-                <div className={`${priorityColors[insights.multicloud.priority].badge} p-3 rounded-lg`}>
-                  <BarChart3 className={`h-6 w-6 ${priorityColors[insights.multicloud.priority].text}`} />
-                </div>
-                <div className="text-left">
-                  <div className="flex items-center space-x-3 mb-1">
-                    <h3 className="text-2xl font-bold text-slate-900">{insights.multicloud.title}</h3>
-                    <span className={`text-xs font-medium px-2 py-1 rounded-full ${priorityColors[insights.multicloud.priority].badge} ${priorityColors[insights.multicloud.priority].text}`}>
-                      {priorityLabels[insights.multicloud.priority]}
-                    </span>
-                  </div>
-                  <p className="text-lg font-semibold text-blue-600">
-                    {insights.multicloud.savings.min.toLocaleString('sv-SE')} - {insights.multicloud.savings.max.toLocaleString('sv-SE')} kr/år
-                  </p>
-                </div>
-              </div>
-              {expandedSections.multicloud ? (
-                <ChevronUp className="h-6 w-6 text-slate-400" />
-              ) : (
-                <ChevronDown className="h-6 w-6 text-slate-400" />
-              )}
-            </button>
-
-            {expandedSections.multicloud && (
-              <div className="px-6 pb-6">
-                <div className="border-t-2 border-slate-100 pt-6">
-                  <p className="text-slate-700 mb-4">
-                    Er multi-cloud strategi kan optimeras. Klicka för att se detaljerad analys...
-                  </p>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div className="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-2xl border-2 border-purple-200 p-8 mb-12">
-          <div className="flex items-start space-x-4">
-            <div className="bg-purple-100 p-3 rounded-lg">
-              <Award className="h-8 w-8 text-purple-600" />
-            </div>
-            <div className="flex-1">
-              <h3 className="text-2xl font-bold text-slate-900 mb-2">🚀 AI-mognad och framtida möjligheter</h3>
-              <p className="text-slate-700 mb-4">
-                Baserat på er datamognad är ni väl positionerade för AI-implementation. Rekommenderade use cases för er:
-              </p>
-              <ul className="space-y-2 mb-4">
-                <li className="flex items-start space-x-2">
-                  <CheckCircle className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
-                  <span className="text-slate-700"><strong>Kundservice-automation</strong> - ROI: 6-9 månader</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <CheckCircle className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
-                  <span className="text-slate-700"><strong>Document intelligence</strong> - 40-60% effektivisering</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <CheckCircle className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
-                  <span className="text-slate-700"><strong>Prediktiv analys</strong> - Ni har redan data-infrastrukturen</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-12 text-center">
-          <h2 className="text-3xl font-bold mb-4">
-            "Så här långt kan en automatisk analys ta er"
+          <h2 className="text-3xl font-bold text-slate-900 mb-3">
+            IT-analys för {company || 'ditt företag'}
           </h2>
-          <p className="text-xl text-slate-300 mb-6 max-w-3xl mx-auto">
-            För att faktiskt genomföra dessa besparingar behöver ni rätt kompetens och verktyg
-          </p>
+          <p className="text-slate-600">Baserat på era svar har vi identifierat följande optimeringsmöjligheter.</p>
+        </div>
 
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 mb-8 max-w-2xl mx-auto">
-            <p className="text-lg text-slate-200 mb-4">
-              För att spara <strong className="text-white">{totalSavings.min.toLocaleString('sv-SE')} - {totalSavings.max.toLocaleString('sv-SE')} kr</strong> behöver ni:
-            </p>
-            <div className="grid md:grid-cols-2 gap-3 text-left text-sm">
-              <div className="flex items-center space-x-2">
-                <CheckCircle className="h-5 w-5 text-green-400 flex-shrink-0" />
-                <span>Detaljerad arkitektur-review</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <CheckCircle className="h-5 w-5 text-green-400 flex-shrink-0" />
-                <span>Licensaudit med användningsdata</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <CheckCircle className="h-5 w-5 text-green-400 flex-shrink-0" />
-                <span>Implementeringsplan</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <CheckCircle className="h-5 w-5 text-green-400 flex-shrink-0" />
-                <span>Change management</span>
-              </div>
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 text-center shadow-sm">
+            <BarChart3 className="h-8 w-8 text-blue-600 mx-auto mb-3" />
+            <div className="text-3xl font-bold text-blue-600 mb-1">15-40%</div>
+            <div className="text-sm text-slate-500">Estimerad kostnadsbesparing</div>
           </div>
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 text-center shadow-sm">
+            <Target className="h-8 w-8 text-green-500 mx-auto mb-3" />
+            <div className="text-3xl font-bold text-green-600 mb-1">90 dagar</div>
+            <div className="text-sm text-slate-500">Till första synliga resultat</div>
+          </div>
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 text-center shadow-sm">
+            <TrendingUp className="h-8 w-8 text-purple-500 mx-auto mb-3" />
+            <div className="text-3xl font-bold text-purple-600 mb-1">3-5x ROI</div>
+            <div className="text-sm text-slate-500">Förväntad avkastning år 1</div>
+          </div>
+        </div>
 
-          <div className="border-t border-slate-700 pt-8 mb-8">
-            <h3 className="text-2xl font-bold mb-6">Därför väljer företag Sygain:</h3>
-            <div className="grid md:grid-cols-3 gap-6 text-left max-w-4xl mx-auto">
-              <div className="flex items-start space-x-3">
-                <div className="bg-blue-500 p-2 rounded-lg flex-shrink-0">
-                  <Shield className="h-5 w-5" />
+        <div className="space-y-6 mb-10">
+          {[
+            {
+              icon: <Cloud className="h-6 w-6 text-blue-600" />,
+              title: 'Molnoptimering',
+              description: 'Vi identifierar oanvända resurser, felaktig dimensionering och möjligheter för Reserved Instances som kan ge 20-40% besparing på er compute-kostnad.',
+              priority: 'Hög prioritet'
+            },
+            {
+              icon: <Shield className="h-6 w-6 text-green-600" />,
+              title: 'Licensoptimering',
+              description: 'Genomgång av era M365- och SaaS-licenser avslöjar ofta 20-30% oanvända licenser som kan avvecklas eller nedgraderas.',
+              priority: 'Medel prioritet'
+            },
+            {
+              icon: <Zap className="h-6 w-6 text-yellow-500" />,
+              title: 'Governance & Kostnadskontroll',
+              description: 'Implementering av budgetlarm, tagging-strategi och FinOps-processer ger full kontroll och förutsägbarhet i era IT-kostnader.',
+              priority: 'Medel prioritet'
+            }
+          ].map((item, i) => (
+            <div key={i} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+              <div className="flex items-start space-x-4">
+                <div className="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center flex-shrink-0">
+                  {item.icon}
                 </div>
-                <div>
-                  <p className="font-semibold mb-1">Oberoende rådgivning</p>
-                  <p className="text-sm text-slate-300">Ej bundna till en leverantör</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <div className="bg-blue-500 p-2 rounded-lg flex-shrink-0">
-                  <Users className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="font-semibold mb-1">500+ kunder</p>
-                  <p className="text-sm text-slate-300">I Norden har redan optimerat</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <div className="bg-blue-500 p-2 rounded-lg flex-shrink-0">
-                  <TrendingUp className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="font-semibold mb-1">320 000 kr</p>
-                  <p className="text-sm text-slate-300">Genomsnittlig besparing år 1</p>
+                <div className="flex-1">
+                  <div className="flex items-center justify-between mb-2">
+                    <h3 className="font-semibold text-slate-900">{item.title}</h3>
+                    <span className="text-xs font-medium text-blue-600 bg-blue-50 px-2 py-1 rounded-full">{item.priority}</span>
+                  </div>
+                  <p className="text-slate-600 text-sm">{item.description}</p>
                 </div>
               </div>
             </div>
-          </div>
+          ))}
+        </div>
 
+        <div className="bg-blue-600 rounded-2xl p-8 text-center text-white">
+          <h3 className="text-2xl font-bold mb-3">Redo att börja optimera?</h3>
+          <p className="text-blue-100 mb-6">Boka ett kostnadsfritt strategimöte med en av våra IT-optimeringsexperter.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button 
-              onClick={() => alert('Öppnar Calendly/bokningssystem...')}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-bold text-lg inline-flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl transition"
-            >
+            <button className="flex items-center justify-center space-x-2 bg-white text-blue-600 hover:bg-blue-50 px-6 py-3 rounded-lg font-semibold transition">
               <Calendar className="h-5 w-5" />
-              <span>Boka 30-min samtal med expert</span>
+              <span>Boka möte</span>
             </button>
-            <button className="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-lg font-bold text-lg inline-flex items-center justify-center space-x-2 transition border-2 border-white/20">
-              <Mail className="h-5 w-5" />
-              <span>Skicka rapport via e-post</span>
+            <button className="flex items-center justify-center space-x-2 bg-blue-500 hover:bg-blue-400 text-white px-6 py-3 rounded-lg font-semibold transition">
+              <Download className="h-5 w-5" />
+              <span>Ladda ner rapport (PDF)</span>
             </button>
           </div>
-
-          <p className="text-sm text-slate-400 mt-6">
-            Nästa lediga tid: <strong className="text-white">Imorgon kl 10:00</strong>
-          </p>
         </div>
-
-        <div className="bg-white rounded-2xl border-2 border-slate-200 p-8 mt-8 text-center">
-          <div className="flex justify-center mb-4">
-            <div className="flex -space-x-2">
-              <div className="w-10 h-10 rounded-full bg-blue-200 border-4 border-white"></div>
-              <div className="w-10 h-10 rounded-full bg-green-200 border-4 border-white"></div>
-              <div className="w-10 h-10 rounded-full bg-purple-200 border-4 border-white"></div>
-            </div>
-          </div>
-          <blockquote className="text-xl text-slate-700 italic mb-4 max-w-2xl mx-auto">
-            "Sygain hjälpte oss identifiera 420 000 kr i besparingar på bara 6 veckor. Deras oberoende perspektiv och djupa expertis var ovärderligt."
-          </blockquote>
-          <div>
-            <p className="font-semibold text-slate-900">Johan Andersson</p>
-            <p className="text-sm text-slate-600">IT-chef, Nordic Tech AB</p>
-          </div>
-        </div>
-      </main>
-
-      <footer className="bg-slate-900 text-slate-400 py-8 mt-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-sm">
-            © 2025 Sygain. Alla rättigheter förbehållna.
-          </p>
-        </div>
-      </footer>
+      </div>
     </div>
   );
 }
