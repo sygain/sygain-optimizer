@@ -422,11 +422,7 @@ function LandingPage({ onStart }: { onStart: () => void }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
             <div className="flex items-center space-x-2">
-              <img 
-                src="https://sygain.se/wp-content/uploads/2025/03/logo-20-mars-v2.png" 
-                alt="Sygain" 
-                className="h-8"
-              />
+              <img src="https://sygain.se/wp-content/uploads/2025/03/logo-20-mars-v2.png" alt="Sygain" className="h-8" />
             </div>
           </div>
         </div>
@@ -436,19 +432,22 @@ function LandingPage({ onStart }: { onStart: () => void }) {
         <div className="text-center max-w-4xl mx-auto">
           <div className="inline-flex items-center space-x-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
             <Zap className="h-4 w-4" />
-            <span>Gratis IT-analys på 5 minuter</span>
+            <span>Gratis moln- &amp; licensanalys på 5 minuter</span>
           </div>
-          
+
           <h1 className="text-5xl font-bold text-slate-900 leading-tight mb-6">
-            Betalar ni för mycket för <span className="text-blue-600">moln och licenser?</span>
+            Betalar ni mer än ni borde för <span className="text-blue-600">moln och licenser?</span>
           </h1>
-          
+
+          <p className="text-xl text-slate-600 mb-4">
+            Små och medelstora företag i Norden betalar i snitt <strong className="text-slate-900">20–35 % för mycket</strong> för sin moln- och IT-miljö.
+          </p>
           <p className="text-xl text-slate-600 mb-8">
-            Få en kostnadsfri analys av era optimeringsmöjligheter. Nordiska företag sparar i genomsnitt <strong className="text-slate-900">320 000 kr/år</strong> genom att optimera sin IT-miljö.
+            En normal SMB kan spara <strong className="text-slate-900">100 000 – 500 000 kr per år</strong> – utan att byta leverantör.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <button 
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-4">
+            <button
               onClick={onStart}
               className="group bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg flex items-center justify-center space-x-2 transition shadow-lg hover:shadow-xl"
             >
@@ -456,6 +455,10 @@ function LandingPage({ onStart }: { onStart: () => void }) {
               <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition" />
             </button>
           </div>
+
+          <p className="text-sm text-slate-500 mb-8">
+            🔍 Oberoende analys – vi säljer inte mer konsumtion &nbsp;&nbsp;🤝 Vi arbetar på kundens sida, inte hyperscalerns.
+          </p>
 
           <div className="flex items-center justify-center space-x-6 text-sm text-slate-600">
             <div className="flex items-center space-x-2">
@@ -476,52 +479,35 @@ function LandingPage({ onStart }: { onStart: () => void }) {
 
       <section className="bg-white border-y border-slate-200 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-slate-600 text-sm font-medium uppercase tracking-wide mb-8">
-            Pålitlig partner inom innovation
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center mb-12">
-            <div className="text-center">
-              <div className="flex justify-center mb-2">
-                <Cloud className="h-12 w-12 text-slate-400" />
-              </div>
-              <p className="text-sm font-medium text-slate-600">AWS Partner</p>
-            </div>
-            <div className="text-center">
-              <div className="flex justify-center mb-2">
-                <Building2 className="h-12 w-12 text-slate-400" />
-              </div>
-              <p className="text-sm font-medium text-slate-600">Microsoft Partner</p>
-            </div>
-            <div className="text-center">
-              <div className="flex justify-center mb-2">
-                <Cloud className="h-12 w-12 text-slate-400" />
-              </div>
-              <p className="text-sm font-medium text-slate-600">Google Cloud Partner</p>
-            </div>
-            <div className="text-center">
-              <div className="flex justify-center mb-2">
-                <Shield className="h-12 w-12 text-slate-400" />
-              </div>
-              <p className="text-sm font-medium text-slate-600">Adobe Partner</p>
-            </div>
+
+          <div className="grid grid-cols-3 md:grid-cols-6 gap-8 items-center justify-items-center mb-12">
+            {[
+              "https://sygain.se/wp-content/uploads/2025/03/TD-SYNNEX.png",
+              "https://sygain.se/wp-content/uploads/2025/03/Microsoft-partner.png",
+              "https://sygain.se/wp-content/uploads/2025/03/aws-partner.jpg",
+              "https://sygain.se/wp-content/uploads/2025/03/Adobe-partner-1.png",
+              "https://sygain.se/wp-content/uploads/2025/03/google-partner-logo.png",
+              "https://sygain.se/wp-content/uploads/2025/03/IBM-Silver-partner.png"
+            ].map((src, i) => (
+              <img key={i} src={src} alt="Partner" className="h-10 object-contain grayscale hover:grayscale-0 transition" />
+            ))}
           </div>
 
           <div className="text-center">
-            <p className="text-slate-600 text-lg">
-              <strong className="text-slate-900">100+ nöjda kunder</strong> i Norden har redan optimerat sin IT-miljö
+            <p className="text-slate-600 text-lg mb-6">
+              <strong className="text-slate-900">100+ nöjda kunder</strong> i Norden
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-6 text-slate-500 text-sm">
-              <span>Volvokoncernen</span>
-              <span>•</span>
-              <span>SKF</span>
-              <span>•</span>
-              <span>Electrolux</span>
-              <span>•</span>
-              <span>Scania</span>
-              <span>•</span>
-              <span>Ericsson</span>
-              <span>•</span>
-              <span>Sandvik</span>
+            <div className="grid grid-cols-3 md:grid-cols-6 gap-6 items-center justify-items-center">
+              {[
+                "https://sygain.se/wp-content/uploads/2025/03/SvFF_1_rgb.jpg",
+                "https://sygain.se/wp-content/uploads/2025/03/190605-statskontoret-800x464-1.jpg",
+                "https://sygain.se/wp-content/uploads/2025/03/ATG-logo.jpg",
+                "https://sygain.se/wp-content/uploads/2025/03/folktandvarden-logo.png",
+                "https://sygain.se/wp-content/uploads/2025/03/Sthlm_lans_landsting.jpg",
+                "https://www.ledarna.se/490ac5/globalassets/illustrationer-och-loggor/ledarna-logo.svg?width=420&quality=90"
+              ].map((src, i) => (
+                <img key={i} src={src} alt="Kund" className="h-10 object-contain grayscale hover:grayscale-0 transition" />
+              ))}
             </div>
           </div>
         </div>
